@@ -16,6 +16,12 @@
 - **Two interface languages** (English and Russian). Adding a language means adding one dictionary
 - Phone number in one tap (Telegram's "share contact" button) or typed by hand, with validation
 
+## Screenshots
+
+| Choosing a language | Choosing a service | Booking confirmation |
+|---|---|---|
+| ![Language](docs/1-language.png) | ![Services](docs/2-services.png) | ![Confirmation](docs/3-confirm.png) |
+
 ## Client flow
 
 ```
@@ -75,6 +81,10 @@ tests/            # unit tests and an end-to-end conversation test
 ## На русском
 
 **Telegram-бот для записи клиентов в сферу услуг (барбершоп, салон красоты, репетитор, клиника): услуга → дата → свободное время → контакты → подтверждение. Владелец получает уведомления, клиенты — напоминания.**
+
+### Скриншоты
+
+См. [Screenshots](#screenshots) выше.
 
 ### Возможности
 
