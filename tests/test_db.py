@@ -40,6 +40,6 @@ async def test_due_reminders(db):
 
 async def test_language_is_saved(db):
     assert await db.get_lang(5) is None
-    await db.set_lang(5, "uk")
+    await db.set_lang(5, "en")
     await db.set_lang(5, "ru")
     assert await db.get_lang(5) == "ru"

@@ -13,7 +13,7 @@
 - **Reminder** to the client 2 hours before the visit
 - **"My bookings"**: clients see their upcoming visits and can cancel them
 - **Owner commands**: `/today` and `/tomorrow` show the schedule
-- **Two interface languages** (Russian and Ukrainian). Adding a language means adding one dictionary
+- **Two interface languages** (English and Russian). Adding a language means adding one dictionary
 - Phone number in one tap (Telegram's "share contact" button) or typed by hand, with validation
 
 ## Client flow
@@ -63,7 +63,7 @@ bot/handlers.py   # conversation logic (aiogram FSM) and owner commands
 bot/keyboards.py  # buttons
 bot/slots.py      # free-time calculation (pure functions)
 bot/db.py         # SQLite storage
-bot/texts.py      # RU / UK texts
+bot/texts.py      # EN / RU texts
 bot/config.py     # services and business settings
 tests/            # unit tests and an end-to-end conversation test
 ```
@@ -85,7 +85,7 @@ tests/            # unit tests and an end-to-end conversation test
 - **Напоминание клиенту** за 2 часа до визита
 - **«Мои записи»**: клиент видит свои визиты и может их отменить
 - **Команды владельца**: `/today` и `/tomorrow` показывают расписание
-- **Два языка интерфейса** (русский и украинский)
+- **Два языка интерфейса** (английский и русский)
 - Телефон отправляется одной кнопкой или вводится вручную, с проверкой формата
 
 ### Запуск

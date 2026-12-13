@@ -13,7 +13,7 @@ from aiogram.types import BotCommand
 from .config import SERVICES_BY_CODE, load_settings, Settings
 from .db import Database
 from .handlers import local_now, router
-from .texts import t
+from .texts import TEXTS, t
 
 
 class LangMiddleware(BaseMiddleware):
@@ -25,6 +25,8 @@ class LangMiddleware(BaseMiddleware):
     async def __call__(self, handler, event, data):
         user = data.get("event_from_user")
         lang = await self.db.get_lang(user.id) if user else None
+        if lang not in TEXTS:  # например, язык, который убрали из бота
+            lang = None
         # /start сам решает, что делать без языка; остальным нужен язык по умолчанию
         is_start = (getattr(event, "text", None) or "").startswith("/start")
         data["lang"] = lang if lang or is_start else "ru"
@@ -36,7 +38,8 @@ async def reminder_loop(bot: Bot, db: Database, settings: Settings) -> None:
     while True:
         try:
             for b in await db.due_reminders(local_now(settings), settings.remind_before_min):
-                lang = await db.get_lang(b.user_id) or "ru"
+                lang = await db.get_lang(b.user_id)
+                lang = lang if lang in TEXTS else "ru"
                 service = SERVICES_BY_CODE[b.service_code].name[lang]
                 try:
                     await bot.send_message(b.user_id, t(lang, "reminder", time=f"{b.start_at:%H:%M}", service=service))

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 TEXTS: dict[str, dict[str, str]] = {
     "ru": {
-        "choose_lang": "Выберите язык / Оберіть мову:",
+        "choose_lang": "Choose language / Выберите язык:",
         "welcome": "Здравствуйте! Я бот {business}.\nЗдесь можно записаться на услугу за минуту.",
         "btn_book": "📅 Записаться",
         "btn_my": "📋 Мои записи",
@@ -41,47 +41,47 @@ TEXTS: dict[str, dict[str, str]] = {
         "reminder": "Напоминаем: сегодня в {time} у вас {service}. Ждём вас! 💈",
         "weekdays": "Пн,Вт,Ср,Чт,Пт,Сб,Вс",
     },
-    "uk": {
-        "choose_lang": "Выберите язык / Оберіть мову:",
-        "welcome": "Вітаю! Я бот {business}.\nТут можна записатися на послугу за хвилину.",
-        "btn_book": "📅 Записатися",
-        "btn_my": "📋 Мої записи",
-        "btn_info": "ℹ️ Контакти",
-        "btn_lang": "🌐 Мова",
-        "choose_service": "Оберіть послугу:",
-        "service_line": "{name} — {minutes} хв, {price} грн",
-        "choose_date": "Послуга: <b>{service}</b>\nОберіть дату:",
-        "choose_time": "Послуга: <b>{service}</b>\nДата: <b>{date}</b>\nОберіть час:",
-        "no_slots": "На цю дату вільного часу немає, оберіть іншу.",
-        "back": "« Назад",
-        "ask_name": "Як вас звати?",
-        "btn_use_name": "Я — {name}",
-        "ask_phone": "Надішліть номер телефону кнопкою нижче або напишіть його.",
-        "btn_send_phone": "📱 Надіслати номер",
-        "bad_phone": "Схоже, це не номер телефону. Приклад: +380 67 123 45 67",
+    "en": {
+        "choose_lang": "Choose language / Выберите язык:",
+        "welcome": "Hello! I am the {business} bot.\nYou can book a service here in a minute.",
+        "btn_book": "📅 Book",
+        "btn_my": "📋 My bookings",
+        "btn_info": "ℹ️ Contacts",
+        "btn_lang": "🌐 Language",
+        "choose_service": "Choose a service:",
+        "service_line": "{name} — {minutes} min, {price} UAH",
+        "choose_date": "Service: <b>{service}</b>\nChoose a date:",
+        "choose_time": "Service: <b>{service}</b>\nDate: <b>{date}</b>\nChoose a time:",
+        "no_slots": "No free time on this date, please choose another one.",
+        "back": "« Back",
+        "ask_name": "What is your name?",
+        "btn_use_name": "I am {name}",
+        "ask_phone": "Send your phone number with the button below or type it.",
+        "btn_send_phone": "📱 Send my number",
+        "bad_phone": "That does not look like a phone number. Example: +380 67 123 45 67",
         "confirm": (
-            "Перевірте запис:\n\n"
-            "💈 {service}\n📅 {date}, {time}\n⏱ {minutes} хв\n💵 {price} грн\n"
+            "Please check your booking:\n\n"
+            "💈 {service}\n📅 {date}, {time}\n⏱ {minutes} min\n💵 {price} UAH\n"
             "👤 {name}\n📱 {phone}"
         ),
-        "btn_confirm": "✅ Підтвердити",
-        "btn_cancel": "✖️ Скасувати",
-        "booked": "Готово! Вас записано ✅\n\n💈 {service}\n📅 {date}, {time}\n\nНагадаю за 2 години до візиту.",
-        "slot_taken": "На жаль, цей час щойно зайняли. Оберіть інший.",
-        "aborted": "Запис скасовано.",
-        "my_empty": "У вас немає майбутніх записів.",
-        "my_title": "Ваші записи:",
+        "btn_confirm": "✅ Confirm",
+        "btn_cancel": "✖️ Cancel",
+        "booked": "Done! You are booked ✅\n\n💈 {service}\n📅 {date}, {time}\n\nI will remind you 2 hours before the visit.",
+        "slot_taken": "Sorry, this time has just been taken. Please choose another one.",
+        "aborted": "Booking cancelled.",
+        "my_empty": "You have no upcoming bookings.",
+        "my_title": "Your bookings:",
         "my_line": "📅 {date}, {time} — {service}",
-        "btn_cancel_booking": "Скасувати {date} {time}",
-        "cancelled": "Запис на {date}, {time} скасовано.",
-        "cancel_failed": "Цей запис уже не можна скасувати.",
-        "info": "<b>{business}</b>\n📍 {address}\n📞 {phone}\n🕙 Пн–Сб {open}–{close}",
-        "reminder": "Нагадуємо: сьогодні о {time} у вас {service}. Чекаємо на вас! 💈",
-        "weekdays": "Пн,Вт,Ср,Чт,Пт,Сб,Нд",
+        "btn_cancel_booking": "Cancel {date} {time}",
+        "cancelled": "Your booking for {date}, {time} is cancelled.",
+        "cancel_failed": "This booking can no longer be cancelled.",
+        "info": "<b>{business}</b>\n📍 {address}\n📞 {phone}\n🕙 Mon–Sat {open}–{close}",
+        "reminder": "Reminder: today at {time} you have {service}. See you soon! 💈",
+        "weekdays": "Mon,Tue,Wed,Thu,Fri,Sat,Sun",
     },
 }
 
-LANGS = {"ru": "🇷🇺 Русский", "uk": "🇺🇦 Українська"}
+LANGS = {"en": "🇬🇧 English", "ru": "🇷🇺 Русский"}
 
 
 def t(lang: str, key: str, **kwargs) -> str:

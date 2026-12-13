@@ -21,10 +21,10 @@ class Service:
 
 # Каталог услуг. Под нового клиента меняется только этот список.
 SERVICES: list[Service] = [
-    Service("haircut", {"ru": "Мужская стрижка", "uk": "Чоловіча стрижка"}, 60, 500),
-    Service("beard", {"ru": "Оформление бороды", "uk": "Оформлення бороди"}, 30, 300),
-    Service("combo", {"ru": "Стрижка + борода", "uk": "Стрижка + борода"}, 90, 700),
-    Service("kids", {"ru": "Детская стрижка", "uk": "Дитяча стрижка"}, 30, 350),
+    Service("haircut", {"ru": "Мужская стрижка", "en": "Men's haircut"}, 60, 500),
+    Service("beard", {"ru": "Оформление бороды", "en": "Beard trim"}, 30, 300),
+    Service("combo", {"ru": "Стрижка + борода", "en": "Haircut + beard"}, 90, 700),
+    Service("kids", {"ru": "Детская стрижка", "en": "Kids' haircut"}, 30, 350),
 ]
 SERVICES_BY_CODE = {s.code: s for s in SERVICES}
 

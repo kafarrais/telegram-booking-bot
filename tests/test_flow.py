@@ -91,7 +91,7 @@ async def test_full_booking_flow(env):
     send = lambda upd: dp.feed_update(bot, upd)  # noqa: E731
 
     await send(_message("/start"))
-    assert "Выберите язык" in session.last().text
+    assert "Choose language" in session.last().text
 
     await send(_click("lang:ru"))
     assert "Здравствуйте" in session.last().text
@@ -138,13 +138,21 @@ async def test_full_booking_flow(env):
     assert "Отмена записи" in session.last(ADMIN_ID).text
 
 
-async def test_ukrainian_interface(env):
+async def test_english_interface(env):
     dp, bot, session, db = env
     await dp.feed_update(bot, _message("/start"))
-    await dp.feed_update(bot, _click("lang:uk"))
-    assert "Вітаю" in session.last().text
-    await dp.feed_update(bot, _message("📅 Записатися"))
-    assert "Оберіть послугу" in session.last().text
+    await dp.feed_update(bot, _click("lang:en"))
+    assert "Hello" in session.last().text
+    await dp.feed_update(bot, _message("📅 Book"))
+    assert "Choose a service" in session.last().text
+    assert "Men's haircut" in buttons(session.last())[0].text
+
+
+async def test_removed_language_asks_again(env):
+    dp, bot, session, db = env
+    await db.set_lang(CLIENT.id, "uk")  # язык, которого больше нет
+    await dp.feed_update(bot, _message("/start"))
+    assert "Choose language" in session.last().text
 
 
 async def test_admin_commands_only_for_admin(env):
