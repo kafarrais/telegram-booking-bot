@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from dataclasses import dataclass, field
 from datetime import time
 from zoneinfo import ZoneInfo
@@ -45,9 +46,23 @@ class Settings:
     phone: str = "+380 00 000 00 00"
 
 
+def _ask_token_and_save(env_path: str = ".env") -> str:
+    """Первый запуск: спросить токен в консоли и сохранить его в .env."""
+    print("Первый запуск. Вставьте токен бота от @BotFather и нажмите Enter:")
+    token = input("> ").strip()
+    if ":" not in token:
+        raise RuntimeError("Это не похоже на токен. Он выглядит так: 123456789:AAH...")
+    with open(env_path, "a", encoding="utf-8") as f:
+        f.write(f"BOT_TOKEN={token}\n")
+    print("Токен сохранён в файл .env — в следующий раз спрашивать не буду.\n")
+    return token
+
+
 def load_settings() -> Settings:
     load_dotenv()
     token = os.getenv("BOT_TOKEN", "").strip()
+    if not token and sys.stdin.isatty():
+        token = _ask_token_and_save()
     if not token:
         raise RuntimeError("Не задан BOT_TOKEN. Скопируйте .env.example в .env и вставьте токен от @BotFather.")
     admins = frozenset(
