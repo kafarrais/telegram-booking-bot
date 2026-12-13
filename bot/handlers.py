@@ -33,6 +33,12 @@ class BookingForm(StatesGroup):
 PHONE_RE = re.compile(r"^\+?[\d\s\-()]{9,20}$")
 
 
+def normalize_phone(phone: str) -> str:
+    """'380961234567', '+380 96 123-45-67' -> '+380961234567'. Местный '0961234567' оставляем как есть."""
+    digits = re.sub(r"\D", "", phone)
+    return f"+{digits}" if phone.strip().startswith("+") or len(digits) >= 11 else digits
+
+
 def local_now(settings: Settings) -> datetime:
     """Текущее время заведения без часового пояса (так хранится в БД)."""
     return datetime.now(settings.tz).replace(tzinfo=None, second=0, microsecond=0)
@@ -154,7 +160,14 @@ async def choose_date(call: CallbackQuery, callback_data: kb.DateCb, state: FSMC
 async def choose_time(call: CallbackQuery, callback_data: kb.TimeCb, state: FSMContext, lang: str):
     await state.update_data(hhmm=callback_data.hhmm)
     await state.set_state(BookingForm.name)
-    await call.message.edit_reply_markup(reply_markup=None)
+    data = await state.get_data()
+    service = SERVICES_BY_CODE.get(data.get("service"))
+    if service is None or "day" not in data:
+        return await back_to_services(call, state, lang)
+    day = datetime.strptime(data["day"], "%Y%m%d").date()
+    # кнопки убираем, а выбор оставляем в истории чата
+    await call.message.edit_text(t(lang, "chosen", service=service.name[lang], date=kb.fmt_date(lang, day),
+                                   time=f"{callback_data.hhmm[:2]}:{callback_data.hhmm[2:]}"))
     await call.message.answer(t(lang, "ask_name"), reply_markup=kb.ask_name(lang, call.from_user.first_name))
     await call.answer()
 
@@ -182,13 +195,13 @@ async def got_phone(message: Message, state: FSMContext, lang: str):
     phone = message.contact.phone_number if message.contact else message.text.strip()
     if not PHONE_RE.match(phone):
         return await message.answer(t(lang, "bad_phone"))
+    phone = normalize_phone(phone)
     await state.update_data(phone=phone)
     await state.set_state(BookingForm.confirm)
 
     data = await state.get_data()
     service = SERVICES_BY_CODE[data["service"]]
     day = datetime.strptime(data["day"], "%Y%m%d").date()
-    await message.answer("👌", reply_markup=kb.main_menu(lang))
     await message.answer(
         t(lang, "confirm", service=service.name[lang], date=kb.fmt_date(lang, day),
           time=f"{data['hhmm'][:2]}:{data['hhmm'][2:]}", minutes=service.minutes, price=service.price,
@@ -218,7 +231,9 @@ async def confirm(call: CallbackQuery, state: FSMContext, db: Database, settings
         return await call.answer()
 
     await state.clear()
-    await call.message.edit_text(t(lang, "booked", **booking_text(lang, booking)))
+    # карточка остаётся в чате без кнопок, а меню возвращается с новым сообщением
+    await call.message.edit_reply_markup(reply_markup=None)
+    await call.message.answer(t(lang, "booked"), reply_markup=kb.main_menu(lang))
     await call.answer()
 
     who = f"@{call.from_user.username}" if call.from_user.username else f"id {call.from_user.id}"
@@ -233,7 +248,8 @@ async def confirm(call: CallbackQuery, state: FSMContext, db: Database, settings
 async def abort_inline(call: CallbackQuery, state: FSMContext, lang: str):
     """Отмена — или старая кнопка «Подтвердить», когда диалог уже сброшен."""
     await state.clear()
-    await call.message.edit_text(t(lang, "aborted"))
+    await call.message.edit_reply_markup(reply_markup=None)
+    await call.message.answer(t(lang, "aborted"), reply_markup=kb.main_menu(lang))
     await call.answer()
 
 

@@ -112,6 +112,8 @@ async def test_full_booking_flow(env):
 
     await send(_click(first_time.callback_data))
     assert "Как вас зовут" in session.last().text
+    chosen = [m for m in session.sent if type(m).__name__ == "EditMessageText"][-1]
+    assert first_time.text in chosen.text and "✅" in chosen.text  # выбор виден в истории
 
     await send(_message("Я — Ivan"))
     assert "номер телефона" in session.last().text
@@ -119,7 +121,7 @@ async def test_full_booking_flow(env):
     await send(_message("12345"))
     assert "не номер телефона" in session.last().text
 
-    await send(_message(contact=Contact(phone_number="+380671234567", first_name="Ivan", user_id=CLIENT.id)))
+    await send(_message(contact=Contact(phone_number="380671234567", first_name="Ivan", user_id=CLIENT.id)))
     confirm_msg = session.last()
     assert "Проверьте запись" in confirm_msg.text and "+380671234567" in confirm_msg.text
 

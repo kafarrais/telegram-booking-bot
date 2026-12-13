@@ -1,5 +1,8 @@
 from datetime import date, datetime, time
 
+import pytest
+
+from bot.handlers import normalize_phone
 from bot.slots import free_slots, working_days
 
 OPEN, CLOSE = time(10), time(20)
@@ -33,3 +36,10 @@ def test_working_days_skip_sunday():
     days = working_days(date(2026, 12, 14), 7, frozenset({6}))
     assert len(days) == 6
     assert all(d.weekday() != 6 for d in days)
+
+
+@pytest.mark.parametrize("raw, expected", [
+    ("380961234567", "+380961234567"), ("+380 96 123-45-67", "+380961234567"), ("096 123 45 67", "0961234567"),
+])
+def test_normalize_phone(raw, expected):
+    assert normalize_phone(raw) == expected
